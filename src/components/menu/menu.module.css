@@ -21,6 +21,9 @@
   line-height: 1;
   letter-spacing: -0.01em;
 }
+.menu {
+  position: relative;
+}
 .section + .section {
   margin-top: 56px;
 }
@@ -35,16 +38,10 @@
 .items {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.itemHeader {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
 }
 .itemName {
   margin: 0;
@@ -55,10 +52,82 @@
   text-transform: uppercase;
 }
 .itemPrice {
-  margin: 0;
   flex-shrink: 0;
   font-size: 15px;
   font-variant-numeric: tabular-nums;
+}
+.itemButton,
+.itemRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+}
+.itemButton {
+  cursor: pointer;
+}
+.itemButton:focus-visible {
+  outline: 2px solid var(--nomada-ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.itemLabel {
+  flex: 1;
+  min-width: 0;
+}
+.itemToggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  transition: transform 240ms var(--nomada-ease-out);
+}
+.itemToggle::before,
+.itemToggle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+}
+.itemToggle::after {
+  transform: rotate(90deg);
+}
+.itemButton[aria-expanded="true"] .itemToggle {
+  transform: rotate(45deg);
+}
+.itemFigure {
+  margin: 14px 0 0;
+}
+.itemFigure:not([hidden]) {
+  animation: menuFigureIn 280ms var(--nomada-ease-out) both;
+}
+.itemImage,
+.previewImage {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+}
+.figureCaption {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--nomada-ink-muted);
+}
+.preview {
+  display: none;
 }
 .ingredients {
   display: flex;
@@ -86,5 +155,47 @@
   }
   .title {
     font-size: 40px;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
+  .preview {
+    display: block;
+    position: absolute;
+    top: var(--preview-top);
+    left: calc(100% + 56px);
+    width: 280px;
+    margin: 0;
+    pointer-events: none;
+  }
+  .previewImage {
+    width: 280px;
+    animation: menuFade 240ms var(--nomada-ease-out) both;
+  }
+}
+@keyframes menuFigureIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes menuFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .itemFigure:not([hidden]),
+  .previewImage {
+    animation: none;
+  }
+  .itemToggle {
+    transition: none;
   }
 }

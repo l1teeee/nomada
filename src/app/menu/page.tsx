@@ -3,7 +3,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { MenuSections } from "@/components/menu/MenuSections";
 import styles from "@/components/menu/menu.module.css";
 import { siteConfig } from "@/config/site.config";
-import { menuSections } from "@/content/menu";
+import { menuImagesAreIllustrative, menuSections } from "@/content/menu";
 
 export const metadata: Metadata = { title: "Menú · Nómada", description: "Cocktails de autor y cócteles clásicos de Nómada." };
 export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
@@ -19,7 +19,7 @@ export default function MenuPage() {
       />
       <main className={styles.content}>
         <h1 className={styles.title}>Menú</h1>
-        <MenuSections sections={menuSections} />
+        <MenuSections sections={menuSections} imagesAreIllustrative={menuImagesAreIllustrative} />
       </main>
     </div>
   );
