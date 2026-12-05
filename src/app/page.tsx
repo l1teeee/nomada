@@ -1,7 +1,11 @@
+import { NomadaHero } from "@/components/hero/NomadaHero";
+import { heroConfig } from "@/config/hero.config";
+
 export default function Home() {
   return (
     <main>
-      <h1>nomada</h1>
+      <NomadaHero config={heroConfig} />
     </main>
   );
 }
+

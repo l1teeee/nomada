@@ -1,0 +1,250 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 420px;
+  background: var(--nomada-black);
+  color: var(--nomada-ivory);
+  --hero-inset: clamp(20px, 3.333vw, 64px);
+  --hero-inset-top: max(var(--hero-inset), env(safe-area-inset-top));
+  --hero-inset-right: max(var(--hero-inset), env(safe-area-inset-right));
+  --hero-inset-bottom: max(var(--hero-inset), env(safe-area-inset-bottom));
+  --hero-inset-left: max(var(--hero-inset), env(safe-area-inset-left));
+  --hero-logo-height: clamp(38px, calc(2.6vw + 6px), 56px);
+}
+
+.poster, .posterImage, .video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-position-desktop);
+}
+.poster {
+  display: block;
+  z-index: 0;
+}
+.video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 900ms var(--nomada-ease-out);
+}
+.videoVisible {
+  opacity: 1;
+}
+
+/* This matches media.portraitQuery. */
+@media (orientation: portrait) {
+  .poster, .posterImage, .video {
+    object-position: var(--hero-position-mobile);
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgb(11 11 10 / var(--hero-overlay-top)) 0%, rgb(11 11 10 / 0) 32%),
+    linear-gradient(to top, rgb(11 11 10 / var(--hero-overlay-bottom)) 0%, rgb(11 11 10 / 0) 26%);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: var(--hero-grain-opacity);
+  mix-blend-mode: overlay;
+  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.topBar {
+  position: absolute;
+  z-index: 4;
+  top: var(--hero-inset-top);
+  left: var(--hero-inset-left);
+  right: var(--hero-inset-right);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand {
+  margin: 0;
+  line-height: 0;
+  animation: heroRise 700ms var(--nomada-ease-out) 120ms both;
+}
+.brandImage {
+  display: block;
+  height: var(--hero-logo-height);
+  width: auto;
+}
+.navList {
+  display: flex;
+  gap: clamp(24px, 2.4vw, 44px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.navList > li {
+  animation: heroRise 600ms var(--nomada-ease-out) calc(320ms + var(--i) * 90ms) both;
+}
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: rgb(242 238 228 / 0.86);
+  text-decoration: none;
+  transition: color 300ms var(--nomada-ease-out);
+}
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 11px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms var(--nomada-ease-out), opacity 300ms var(--nomada-ease-out);
+}
+.navLink:hover, .navLink:focus-visible {
+  color: var(--nomada-ivory);
+}
+.navLink:hover::after, .navLink:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.navLink:focus-visible, .toggle:focus-visible {
+  outline: 2px solid var(--nomada-ivory);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.navLinkUnderline::after {
+  right: 16px;
+  transform: scaleX(1);
+  opacity: 0.5;
+}
+.navLinkUnderline:hover::after, .navLinkUnderline:focus-visible::after {
+  opacity: 1;
+}
+.navArrow {
+  width: 10px;
+  height: 10px;
+  transition: transform 300ms var(--nomada-ease-out);
+}
+.navLink:hover .navArrow, .navLink:focus-visible .navArrow {
+  transform: translate(2px, -2px);
+}
+.caption {
+  position: absolute;
+  z-index: 4;
+  left: var(--hero-inset-left);
+  bottom: var(--hero-inset-bottom);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: min(28ch, 60vw);
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: rgb(242 238 228 / 0.72);
+  animation: heroFade 800ms var(--nomada-ease-out) 560ms both;
+}
+.toggle {
+  position: absolute;
+  z-index: 4;
+  right: var(--hero-inset-right);
+  bottom: var(--hero-inset-bottom);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0 0 12px;
+  border: 0;
+  background: transparent;
+  color: rgb(242 238 228 / 0.72);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 300ms var(--nomada-ease-out);
+  animation: heroFade 600ms var(--nomada-ease-out) 700ms both;
+}
+.toggle:hover, .toggle:focus-visible {
+  color: var(--nomada-ivory);
+}
+.toggle svg {
+  width: 10px;
+  height: 10px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+}
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (min-width: 1440px) {
+  .navLink {
+    font-size: 15px;
+  }
+  .caption {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand, .navList > li, .caption, .toggle {
+    animation: none;
+  }
+  .video, .navLink, .navLink::after, .navArrow, .toggle {
+    transition: none;
+  }
+}
+@media (max-width: 767px) {
+  .topBar {
+    gap: 16px;
+  }
+  .navList {
+    gap: 20px;
+  }
+}
