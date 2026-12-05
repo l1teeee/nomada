@@ -111,7 +111,7 @@
   font-size: 15px;
   color: rgb(17 18 16 / 0.82);
 }
-.ingredients li + li::before {
+.ingredients li:not(:last-child)::after {
   content: "·" / "";
   margin-inline: 0.5em;
 }
