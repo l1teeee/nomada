@@ -4,7 +4,7 @@ export type MenuItem = { image: ImageAsset | null; name: string; ingredients: st
 export type MenuSection = { id: string; title: string; items: MenuItem[] };
 
 function menuImage(slug: string): ImageAsset {
-  return { src: `/assets/menu/${slug}.png`, width: 1024, height: 1536 };
+  return { src: `/assets/menu/${slug}.webp`, width: 1024, height: 1536 };
 }
 
 // Provisional AI images until real photos of the drinks exist.
