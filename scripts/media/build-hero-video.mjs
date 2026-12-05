@@ -42,6 +42,14 @@ const VARIANTS = [
     sheetScale: "-2:480",
   },
 ];
+const STILLS = [
+  {
+    variant: "mobile",
+    time: 8.0,
+    output: path.join("public", "assets", "photography", "menu", "menu-panel.webp"),
+    quality: 90,
+  },
+];
 
 function readSourceDirArg() {
   const index = process.argv.indexOf("--src");
@@ -147,6 +155,21 @@ function encodeDeliverables(variant) {
   return [mp4, webm, poster, sheet];
 }
 
+function buildStills() {
+  for (const still of STILLS) {
+    mkdirSync(path.dirname(still.output), { recursive: true });
+    runFfmpeg([
+      "-ss", String(still.time),
+      "-i", path.join(BUILD_DIR, `${still.variant}-master.mp4`),
+      "-frames:v", "1",
+      "-c:v", "libwebp",
+      "-quality", String(still.quality),
+      still.output,
+    ]);
+    console.log(`${still.output}: ${(statSync(still.output).size / 1024).toFixed(1)} KB`);
+  }
+}
+
 function main() {
   for (const shot of SHOTS) {
     const source = path.join(SOURCE_DIR, shot.file);
@@ -159,6 +182,7 @@ function main() {
     const outputs = [path.join(BUILD_DIR, `${variant.name}-master.mp4`), ...encodeDeliverables(variant)];
     for (const output of outputs) console.log(`${output}: ${(statSync(output).size / 1024).toFixed(1)} KB`);
   }
+  buildStills();
 }
 
 main();
