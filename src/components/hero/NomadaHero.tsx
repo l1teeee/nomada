@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 import type { HeroConfig } from "@/config/hero.config";
+import type { SiteConfig } from "@/config/site.config";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { HeroPoster } from "./HeroPoster";
 import { HeroBackground } from "./HeroBackground";
-import { HeroBrandSymbol } from "./HeroBrandSymbol";
-import { HeroNavigation } from "./HeroNavigation";
 import styles from "./hero.module.css";
 
-export function NomadaHero({ config }: { config: HeroConfig }) {
+export function NomadaHero({ config, site }: { config: HeroConfig; site: SiteConfig }) {
   const heroVariables: Record<`--${string}`, string> = {
     "--hero-position-desktop": config.media.desktopPosition,
     "--hero-position-mobile": config.media.mobilePosition,
@@ -16,10 +16,7 @@ export function NomadaHero({ config }: { config: HeroConfig }) {
   };
   return (
     <div className={styles.hero} style={heroVariables as CSSProperties}>
-      <header className={styles.topBar}>
-        <HeroBrandSymbol branding={config.branding} />
-        <HeroNavigation navigation={config.navigation} />
-      </header>
+      <SiteHeader site={site} currentPath="/" brandAsHeading />
       <main className={styles.stage}>
         <HeroPoster media={config.media} />
         <HeroBackground media={config.media} motion={config.motion} />
