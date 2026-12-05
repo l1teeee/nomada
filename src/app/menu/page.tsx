@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site.config";
 import { menuSections } from "@/content/menu";
 
 export const metadata: Metadata = { title: "Menú · Nómada", description: "Cocktails de autor y cócteles clásicos de Nómada." };
-export const viewport: Viewport = { themeColor: "#f3f0e8", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
 export default function MenuPage() {
   return (

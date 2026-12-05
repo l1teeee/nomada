@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --nomada-paper: #f3f0e8;
+  --nomada-paper: #ffffff;
   --nomada-ink: #111210;
   --nomada-ink-muted: rgb(17 18 16 / 0.62);
   --nomada-rule: rgb(17 18 16 / 0.14);
