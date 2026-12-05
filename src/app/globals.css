@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 :root {
+  --nomada-paper: #f3f0e8;
+  --nomada-ink: #111210;
+  --nomada-ink-muted: rgb(17 18 16 / 0.62);
+  --nomada-rule: rgb(17 18 16 / 0.14);
   --site-inset: clamp(20px, 3.333vw, 64px);
   --site-inset-top: max(var(--site-inset), env(safe-area-inset-top));
   --site-inset-right: max(var(--site-inset), env(safe-area-inset-right));

@@ -1,14 +1,14 @@
 export type ImageAsset = { src: string; width: number; height: number };
 export type NavLink = { label: string; href: string; external: boolean; accessibleHint: string | null; emphasis: "plain" | "underline" };
 export type SiteConfig = {
-  branding: { symbol: ImageAsset; alt: string };
+  branding: { symbol: ImageAsset; symbolInk: ImageAsset; logoInk: ImageAsset; alt: string };
   navigation: { ariaLabel: string; links: NavLink[] };
   instagram: { href: string; accessibleHint: string };
   statement: string;
 };
 
 export const siteConfig: SiteConfig = {
-  branding: { symbol: { src: "/assets/brand/nomada-symbol-white.png", width: 393, height: 324 }, alt: "Nómada" },
+  branding: { symbol: { src: "/assets/brand/nomada-symbol-white.png", width: 393, height: 324 }, symbolInk: { src: "/assets/brand/nomada-symbol-ink.png", width: 393, height: 324 }, logoInk: { src: "/assets/brand/nomada-logo-ink.png", width: 393, height: 444 }, alt: "Nómada" },
   navigation: {
     ariaLabel: "Principal",
     links: [

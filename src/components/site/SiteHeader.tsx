@@ -3,10 +3,10 @@ import { BrandMark } from "./BrandMark";
 import { SiteNavigation } from "./SiteNavigation";
 import styles from "./site-header.module.css";
 
-export function SiteHeader({ site, currentPath, brandAsHeading }: { site: SiteConfig; currentPath: string; brandAsHeading: boolean }) {
+export function SiteHeader({ site, currentPath, brandAsHeading, surface }: { site: SiteConfig; currentPath: string; brandAsHeading: boolean; surface: "dark" | "light" }) {
   return (
-    <header className={styles.header}>
-      <BrandMark branding={site.branding} asHeading={brandAsHeading} />
+    <header className={surface === "light" ? `${styles.header} ${styles.headerOnLight}` : styles.header}>
+      <BrandMark branding={site.branding} asHeading={brandAsHeading} surface={surface} />
       <SiteNavigation navigation={site.navigation} currentPath={currentPath} />
     </header>
   );

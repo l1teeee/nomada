@@ -16,7 +16,12 @@ export function NomadaHero({ config, site }: { config: HeroConfig; site: SiteCon
   };
   return (
     <div className={styles.hero} style={heroVariables as CSSProperties}>
-      <SiteHeader site={site} currentPath="/" brandAsHeading />
+      <SiteHeader
+        site={site}
+        currentPath="/"
+        brandAsHeading
+        surface="dark"
+      />
       <main className={styles.stage}>
         <HeroPoster media={config.media} />
         <HeroBackground media={config.media} motion={config.motion} />

@@ -1,6 +1,4 @@
-import type { ImageAsset } from "@/config/site.config";
-
-export type MenuItem = { name: string; ingredients: string[]; tastingNotes: string | null; description: string | null; price: string | null };
+export type MenuItem = { name: string; ingredients: string[]; tastingNotes: string | null; description: string | null; price: string | null; isSecret?: boolean };
 export type MenuSection = { id: string; title: string; items: MenuItem[] };
 
 // Transcribed from the owner's printed carta (Instagram story); Daiquiri and Martini were unreadable and are omitted.
@@ -19,7 +17,7 @@ export const menuSections: MenuSection[] = [
     { name: "Nube umami", ingredients: ["Tequila", "Coco", "Miso", "Aire", "Coco"], tastingNotes: "umami, salino, herbal, cremoso.", description: null, price: "9" },
     { name: "Jardín prohibido", ingredients: ["Vodka", "Guayaba", "Flor de Sauco", "Jengibre"], tastingNotes: "ligero, frutal.", description: null, price: "10" },
     { name: "Rubí efervescente", ingredients: ["Mezcal", "Fresa", "Burbujas", "Picante", "Vermut"], tastingNotes: "ahumado, picante, ligero.", description: null, price: "9" },
-    { name: "El secreto del laboratorio", ingredients: [], tastingNotes: "?", description: null, price: "?" },
+    { name: "El secreto del laboratorio", ingredients: [], tastingNotes: "?", description: null, price: "?", isSecret: true },
   ] },
   { id: "clasicos", title: "Cócteles clásicos", items: [
     { name: "Mojito", ingredients: ["Ron", "Cordial", "Licor Hierbas"], tastingNotes: null, description: null, price: "9" },
@@ -28,4 +26,3 @@ export const menuSections: MenuSection[] = [
   ] },
 ];
 
-export const menuPanelImage: ImageAsset = { src: "/assets/photography/menu/menu-panel.webp", width: 1080, height: 1920 };

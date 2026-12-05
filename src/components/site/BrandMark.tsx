@@ -3,12 +3,13 @@ import Link from "next/link";
 import type { SiteConfig } from "@/config/site.config";
 import styles from "./site-header.module.css";
 
-export function BrandMark({ branding, asHeading }: { branding: SiteConfig["branding"]; asHeading: boolean }) {
+export function BrandMark({ branding, asHeading, surface }: { branding: SiteConfig["branding"]; asHeading: boolean; surface: "dark" | "light" }) {
+  const symbol = surface === "light" ? branding.symbolInk : branding.symbol;
   const image = (
     <Image
-      src={branding.symbol.src}
-      width={branding.symbol.width}
-      height={branding.symbol.height}
+      src={symbol.src}
+      width={symbol.width}
+      height={symbol.height}
       alt={branding.alt}
       sizes="48px"
       quality={90}
