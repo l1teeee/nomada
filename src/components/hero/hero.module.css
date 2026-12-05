@@ -12,7 +12,7 @@
   --hero-inset-right: max(var(--hero-inset), env(safe-area-inset-right));
   --hero-inset-bottom: max(var(--hero-inset), env(safe-area-inset-bottom));
   --hero-inset-left: max(var(--hero-inset), env(safe-area-inset-left));
-  --hero-logo-height: clamp(38px, calc(2.6vw + 6px), 56px);
+  --hero-logo-height: clamp(30px, calc(1.5vw + 10px), 40px);
 }
 
 /* No z-index so its children stack inside .hero together with the header. */

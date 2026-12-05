@@ -29,7 +29,7 @@ export const heroConfig: HeroConfig = {
   media: {
     desktopVideo: { webm: "/assets/media/hero/nomada-hero-desktop.webm", mp4: "/assets/media/hero/nomada-hero-desktop.mp4" },
     mobileVideo: { webm: "/assets/media/hero/nomada-hero-mobile.webm", mp4: "/assets/media/hero/nomada-hero-mobile.mp4" },
-    desktopPoster: { src: "/assets/media/hero/nomada-hero-poster-desktop.webp", width: 1920, height: 1080 },
+    desktopPoster: { src: "/assets/media/hero/nomada-hero-poster-desktop.webp", width: 2560, height: 1440 },
     mobilePoster: { src: "/assets/media/hero/nomada-hero-poster-mobile.webp", width: 1080, height: 1920 },
     desktopPosition: "62% 50%",
     mobilePosition: "50% 50%",
@@ -37,7 +37,7 @@ export const heroConfig: HeroConfig = {
     // Temporary licensed stock footage until original Nomada media is supplied.
     isPlaceholder: true,
   },
-  overlay: { topOpacity: 0.55, bottomOpacity: 0.6, grainOpacity: 0.06 },
+  overlay: { topOpacity: 0.55, bottomOpacity: 0.6, grainOpacity: 0.04 },
   branding: { symbol: { src: "/assets/brand/nomada-symbol-white.png", width: 393, height: 324 }, alt: "Nómada" },
   navigation: {
     ariaLabel: "Principal",

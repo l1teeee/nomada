@@ -7,7 +7,7 @@ export function HeroPoster({ media }: { media: HeroConfig["media"] }) {
     ...media.desktopPoster,
     alt: "",
     sizes: "100vw",
-    quality: 75,
+    quality: 90,
     loading: "eager",
     fetchPriority: "high",
   });
@@ -16,7 +16,7 @@ export function HeroPoster({ media }: { media: HeroConfig["media"] }) {
         ...media.mobilePoster,
         alt: "",
         sizes: "100vw",
-        quality: 75,
+        quality: 90,
         loading: "eager",
         fetchPriority: "high",
       }).props.srcSet

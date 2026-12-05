@@ -10,7 +10,8 @@ export function HeroBrandSymbol({ branding }: { branding: HeroConfig["branding"]
         width={branding.symbol.width}
         height={branding.symbol.height}
         alt={branding.alt}
-        sizes="68px"
+        sizes="48px"
+        quality={90}
         loading="eager"
         className={styles.brandImage}
       />
