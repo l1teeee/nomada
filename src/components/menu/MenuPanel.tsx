@@ -12,7 +12,6 @@ export function MenuPanel({ image }: { image: ImageAsset }) {
         sizes="(max-width: 1023px) 100vw, 42vw"
         quality={90}
         loading="eager"
-        fetchPriority="high"
         className={styles.panelImage}
       />
       <div className={styles.panelOverlay} />
