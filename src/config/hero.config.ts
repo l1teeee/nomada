@@ -1,26 +1,18 @@
+import { siteConfig, type ImageAsset } from "./site.config";
+
 export type HeroVideoSource = { webm: string; mp4: string };
-export type HeroImageAsset = { src: string; width: number; height: number };
-export type HeroNavLink = {
-  label: string;
-  href: string;
-  external: boolean;
-  accessibleHint: string | null;
-  emphasis: "plain" | "underline";
-};
 export type HeroConfig = {
   media: {
     desktopVideo: HeroVideoSource | null;
     mobileVideo: HeroVideoSource | null;
-    desktopPoster: HeroImageAsset;
-    mobilePoster: HeroImageAsset | null;
+    desktopPoster: ImageAsset;
+    mobilePoster: ImageAsset | null;
     desktopPosition: string;
     mobilePosition: string;
     portraitQuery: string;
     isPlaceholder: boolean;
   };
   overlay: { topOpacity: number; bottomOpacity: number; grainOpacity: number };
-  branding: { symbol: HeroImageAsset; alt: string };
-  navigation: { ariaLabel: string; links: HeroNavLink[] };
   editorialCaption: { enabled: boolean; text: string };
   motion: { autoplay: boolean; loop: boolean; respectSaveData: boolean };
 };
@@ -38,14 +30,6 @@ export const heroConfig: HeroConfig = {
     isPlaceholder: true,
   },
   overlay: { topOpacity: 0.55, bottomOpacity: 0.6, grainOpacity: 0.04 },
-  branding: { symbol: { src: "/assets/brand/nomada-symbol-white.png", width: 393, height: 324 }, alt: "Nómada" },
-  navigation: {
-    ariaLabel: "Principal",
-    links: [
-      { label: "Menú", href: "https://www.instagram.com/nomada.bar/", external: true, accessibleHint: "abre Instagram en una pestaña nueva", emphasis: "plain" },
-      { label: "Reservar", href: "https://ig.me/m/nomada.bar", external: true, accessibleHint: "abre un mensaje directo de Instagram en una pestaña nueva", emphasis: "underline" },
-    ],
-  },
-  editorialCaption: { enabled: true, text: "Experimentar es parte del viaje." },
+  editorialCaption: { enabled: true, text: siteConfig.statement },
   motion: { autoplay: true, loop: true, respectSaveData: true },
 };

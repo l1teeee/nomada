@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 :root {
+  --site-inset: clamp(20px, 3.333vw, 64px);
+  --site-inset-top: max(var(--site-inset), env(safe-area-inset-top));
+  --site-inset-right: max(var(--site-inset), env(safe-area-inset-right));
+  --site-inset-bottom: max(var(--site-inset), env(safe-area-inset-bottom));
+  --site-inset-left: max(var(--site-inset), env(safe-area-inset-left));
   --nomada-black: #0b0b0a;
   --nomada-charcoal: #171816;
   --nomada-ivory: #f2eee4;
