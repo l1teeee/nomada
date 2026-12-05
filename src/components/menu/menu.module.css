@@ -124,6 +124,12 @@
   height: 10px;
   transition: transform 240ms var(--nomada-ease-out);
 }
+@media (hover: hover) and (pointer: fine) and (min-width: 960px) {
+  /* Hides the toggle from first paint, before the client knows the device. */
+  .itemToggle {
+    display: none;
+  }
+}
 .itemToggle::before,
 .itemToggle::after {
   content: "";
@@ -198,18 +204,18 @@
     font-size: 40px;
   }
 }
-@media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 960px) {
   .preview {
     display: block;
     position: absolute;
     top: var(--preview-top);
-    left: calc(100% + 56px);
-    width: 280px;
+    left: calc(100% + 32px);
+    width: clamp(140px, calc((100vw - 600px) / 2 - 56px), 280px);
     margin: 0;
     pointer-events: none;
   }
   .previewImage {
-    width: 280px;
+    width: 100%;
     animation: menuFade 240ms var(--nomada-ease-out) both;
   }
 }

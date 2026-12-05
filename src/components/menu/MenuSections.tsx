@@ -1,12 +1,29 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { ImageAsset } from "@/config/site.config";
 import type { MenuItem, MenuSection } from "@/content/menu";
 import styles from "./menu.module.css";
 
+const HOVER_QUERY = "(hover: hover) and (pointer: fine) and (min-width: 960px)";
+
+function subscribeToHover(onChange: () => void) {
+  const query = window.matchMedia(HOVER_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function getCanHover() {
+  return window.matchMedia(HOVER_QUERY).matches;
+}
+
+function getServerCanHover() {
+  return false;
+}
+
 export function MenuSections({ sections, imagesAreIllustrative, separator }: { sections: MenuSection[]; imagesAreIllustrative: boolean; separator: ImageAsset }) {
+  const canHover = useSyncExternalStore(subscribeToHover, getCanHover, getServerCanHover);
   const [openId, setOpenId] = useState<string | null>(null);
   const [preview, setPreview] = useState<{ item: MenuItem; top: number } | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -52,7 +69,7 @@ export function MenuSections({ sections, imagesAreIllustrative, separator }: { s
                   }}
                 >
                   <h3 className={styles.itemName}>
-                    {item.image !== null ? (
+                    {item.image !== null && !canHover ? (
                       <button
                         type="button"
                         className={styles.itemButton}
@@ -76,7 +93,7 @@ export function MenuSections({ sections, imagesAreIllustrative, separator }: { s
                   )}
                   {item.description !== null && <p className={styles.description}>{item.description}</p>}
                   {item.price !== null && <p className={styles.itemPrice}>{item.price}</p>}
-                  {item.image !== null && (
+                  {item.image !== null && !canHover && (
                     <figure
                       id={figureId}
                       className={styles.itemFigure}
