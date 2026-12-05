@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type CSSProperties } from "react";
+import { Fragment, useRef, useState, type CSSProperties } from "react";
+import type { ImageAsset } from "@/config/site.config";
 import type { MenuItem, MenuSection } from "@/content/menu";
 import styles from "./menu.module.css";
 
-export function MenuSections({ sections, imagesAreIllustrative }: { sections: MenuSection[]; imagesAreIllustrative: boolean }) {
+export function MenuSections({ sections, imagesAreIllustrative, separator }: { sections: MenuSection[]; imagesAreIllustrative: boolean; separator: ImageAsset }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [preview, setPreview] = useState<{ item: MenuItem; top: number } | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -18,9 +19,22 @@ export function MenuSections({ sections, imagesAreIllustrative }: { sections: Me
 
   return (
     <div ref={wrapperRef} className={styles.menu} onPointerLeave={() => setPreview(null)}>
-      {sections.map((section) => (
+      {sections.map((section, sectionIndex) => (
+        <Fragment key={section.id}>
+        {sectionIndex > 0 && (
+          <div className={styles.separator} aria-hidden="true">
+            <Image
+              src={separator.src}
+              width={separator.width}
+              height={separator.height}
+              alt=""
+              sizes="24px"
+              quality={90}
+              className={styles.separatorImage}
+            />
+          </div>
+        )}
         <section
-          key={section.id}
           className={styles.section}
           aria-labelledby={`menu-${section.id}`}
         >
@@ -47,13 +61,11 @@ export function MenuSections({ sections, imagesAreIllustrative }: { sections: Me
                         onClick={() => setOpenId(isOpen ? null : figureId)}
                       >
                         <span className={styles.itemLabel}>{item.name}</span>
-                        {item.price !== null && <span className={styles.itemPrice}>{item.price}</span>}
                         <span className={styles.itemToggle} aria-hidden="true" />
                       </button>
                     ) : (
                       <span className={styles.itemRow}>
                         <span className={styles.itemLabel}>{item.name}</span>
-                        {item.price !== null && <span className={styles.itemPrice}>{item.price}</span>}
                       </span>
                     )}
                   </h3>
@@ -63,6 +75,7 @@ export function MenuSections({ sections, imagesAreIllustrative }: { sections: Me
                     </ul>
                   )}
                   {item.description !== null && <p className={styles.description}>{item.description}</p>}
+                  {item.price !== null && <p className={styles.itemPrice}>{item.price}</p>}
                   {item.image !== null && (
                     <figure
                       id={figureId}
@@ -86,6 +99,7 @@ export function MenuSections({ sections, imagesAreIllustrative }: { sections: Me
             })}
           </ul>
         </section>
+        </Fragment>
       ))}
       {preview !== null && preview.item.image !== null && (
         <figure

@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site.config";
 import { menuImagesAreIllustrative, menuSections } from "@/content/menu";
 
 export const metadata: Metadata = { title: "Menú · Nómada", description: "Cocktails de autor y cócteles clásicos de Nómada." };
-export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#ececec", colorScheme: "light" };
 
 export default function MenuPage() {
   return (
@@ -26,7 +26,7 @@ export default function MenuPage() {
         />
         <main className={styles.content}>
           <h1 className={styles.title}>Menú</h1>
-          <MenuSections sections={menuSections} imagesAreIllustrative={menuImagesAreIllustrative} />
+          <MenuSections sections={menuSections} imagesAreIllustrative={menuImagesAreIllustrative} separator={siteConfig.branding.spiralInk} />
         </main>
       </div>
     </ViewTransition>

@@ -28,7 +28,16 @@ export function SiteNavigation({ navigation, currentPath }: { navigation: SiteCo
           );
           return (
             <li key={link.href} style={{ "--i": index } as CSSProperties}>
-              {link.external ? (
+              {link.href === currentPath && link.closeWhenCurrent !== null ? (
+                <Link
+                  href={link.closeWhenCurrent.href}
+                  transitionTypes={link.closeWhenCurrent.transitionTypes}
+                  aria-label={link.closeWhenCurrent.accessibleLabel}
+                  className={className}
+                >
+                  {content}
+                </Link>
+              ) : link.external ? (
                 <a
                   href={link.href}
                   className={className}
