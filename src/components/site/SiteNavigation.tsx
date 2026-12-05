@@ -43,6 +43,7 @@ export function SiteNavigation({ navigation, currentPath }: { navigation: SiteCo
                   href={link.href}
                   className={className}
                   aria-current={link.href === currentPath ? "page" : undefined}
+                  transitionTypes={link.transitionTypes}
                 >
                   {content}
                 </Link>

@@ -20,6 +20,7 @@ export function NomadaHero({ config, site }: { config: HeroConfig; site: SiteCon
         site={site}
         currentPath="/"
         brandAsHeading
+        brandTransitionTypes={[]}
         surface="dark"
       />
       <main className={styles.stage}>

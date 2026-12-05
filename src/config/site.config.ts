@@ -1,5 +1,5 @@
 export type ImageAsset = { src: string; width: number; height: number };
-export type NavLink = { label: string; href: string; external: boolean; accessibleHint: string | null; emphasis: "plain" | "underline" };
+export type NavLink = { label: string; href: string; external: boolean; accessibleHint: string | null; emphasis: "plain" | "underline"; transitionTypes: string[] };
 export type SiteConfig = {
   branding: { symbol: ImageAsset; symbolInk: ImageAsset; alt: string };
   navigation: { ariaLabel: string; links: NavLink[] };
@@ -12,8 +12,8 @@ export const siteConfig: SiteConfig = {
   navigation: {
     ariaLabel: "Principal",
     links: [
-      { label: "Menú", href: "/menu", external: false, accessibleHint: null, emphasis: "plain" },
-      { label: "Reservar", href: "https://ig.me/m/nomada.bar", external: true, accessibleHint: "abre un mensaje directo de Instagram en una pestaña nueva", emphasis: "underline" },
+      { label: "Menú", href: "/menu", external: false, accessibleHint: null, emphasis: "plain", transitionTypes: ["to-menu"] },
+      { label: "Reservar", href: "https://ig.me/m/nomada.bar", external: true, accessibleHint: "abre un mensaje directo de Instagram en una pestaña nueva", emphasis: "underline", transitionTypes: [] },
     ],
   },
   instagram: { href: "https://www.instagram.com/nomada.bar/", accessibleHint: "abre Instagram en una pestaña nueva" },

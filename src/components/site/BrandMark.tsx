@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { SiteConfig } from "@/config/site.config";
 import styles from "./site-header.module.css";
 
-export function BrandMark({ branding, asHeading, surface }: { branding: SiteConfig["branding"]; asHeading: boolean; surface: "dark" | "light" }) {
+export function BrandMark({ branding, asHeading, brandTransitionTypes, surface }: { branding: SiteConfig["branding"]; asHeading: boolean; brandTransitionTypes: string[]; surface: "dark" | "light" }) {
   const symbol = surface === "light" ? branding.symbolInk : branding.symbol;
   const image = (
     <Image
@@ -17,5 +17,5 @@ export function BrandMark({ branding, asHeading, surface }: { branding: SiteConf
       className={styles.brandImage}
     />
   );
-  return asHeading ? <h1 className={styles.brand}>{image}</h1> : <Link href="/" className={styles.brand}>{image}</Link>;
+  return asHeading ? <h1 className={styles.brand}>{image}</h1> : <Link href="/" className={styles.brand} transitionTypes={brandTransitionTypes}>{image}</Link>;
 }

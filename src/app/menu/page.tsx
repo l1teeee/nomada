@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { MenuSections } from "@/components/menu/MenuSections";
 import styles from "@/components/menu/menu.module.css";
@@ -10,17 +11,24 @@ export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" 
 
 export default function MenuPage() {
   return (
-    <div className={styles.page}>
-      <SiteHeader
-        site={siteConfig}
-        currentPath="/menu"
-        brandAsHeading={false}
-        surface="light"
-      />
-      <main className={styles.content}>
-        <h1 className={styles.title}>Menú</h1>
-        <MenuSections sections={menuSections} imagesAreIllustrative={menuImagesAreIllustrative} />
-      </main>
-    </div>
+    <ViewTransition
+      enter={{ "to-menu": "menu-enter", default: "none" }}
+      exit={{ "from-menu": "menu-exit", default: "none" }}
+      default="none"
+    >
+      <div className={styles.page}>
+        <SiteHeader
+          site={siteConfig}
+          currentPath="/menu"
+          brandAsHeading={false}
+          brandTransitionTypes={["from-menu"]}
+          surface="light"
+        />
+        <main className={styles.content}>
+          <h1 className={styles.title}>Menú</h1>
+          <MenuSections sections={menuSections} imagesAreIllustrative={menuImagesAreIllustrative} />
+        </main>
+      </div>
+    </ViewTransition>
   );
 }

@@ -23,11 +23,15 @@ export function useHeroVideoPlayback({ media, motion }: {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const playRequestedRef = useRef(false);
   const inViewRef = useRef(true);
+  const sourceRef = useRef<HeroVideoSource | null>(null);
+  const hasInitializedRef = useRef(false);
   const [source, setSource] = useState<HeroVideoSource | null>(null);
   const [shouldMountVideo, setShouldMountVideo] = useState(false);
-  const [isRevealed, setIsRevealed] = useState(false);
+  const [revealedSource, setRevealedSource] = useState<HeroVideoSource | null>(null);
   const [isPlayRequested, setIsPlayRequested] = useState(false);
-  const [canControl, setCanControl] = useState(true);
+  const [unsupportedSource, setUnsupportedSource] = useState<HeroVideoSource | null>(null);
+  const isRevealed = source !== null && revealedSource === source;
+  const canControl = source !== null && unsupportedSource !== source;
 
   const setPlayRequested = useCallback((next: boolean) => {
     playRequestedRef.current = next;
@@ -38,7 +42,7 @@ export function useHeroVideoPlayback({ media, motion }: {
     // play() was interrupted by our own pause or a source swap, intent is unchanged.
     if (error instanceof DOMException && error.name === "AbortError") return;
     setPlayRequested(false);
-    if (error instanceof DOMException && error.name === "NotSupportedError") setCanControl(false);
+    if (error instanceof DOMException && error.name === "NotSupportedError") setUnsupportedSource(sourceRef.current);
   }, [setPlayRequested]);
 
   const syncPlayback = useCallback((video: HTMLVideoElement) => {
@@ -53,9 +57,9 @@ export function useHeroVideoPlayback({ media, motion }: {
     const orientation = window.matchMedia(media.portraitQuery);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     function updateSource() {
-      setSource(orientation.matches ? media.mobileVideo ?? media.desktopVideo : media.desktopVideo);
-      setIsRevealed(false);
-      setCanControl(true);
+      const nextSource = orientation.matches ? media.mobileVideo ?? media.desktopVideo : media.desktopVideo;
+      sourceRef.current = nextSource;
+      setSource(nextSource);
     }
     updateSource();
     function initializePlayback() {
@@ -66,7 +70,10 @@ export function useHeroVideoPlayback({ media, motion }: {
         setShouldMountVideo(true);
       }
     }
-    initializePlayback();
+    if (!hasInitializedRef.current) {
+      initializePlayback();
+      hasInitializedRef.current = true;
+    }
     function onReducedMotionChange(event: MediaQueryListEvent) {
       if (event.matches) {
         setPlayRequested(false);
@@ -85,7 +92,7 @@ export function useHeroVideoPlayback({ media, motion }: {
     const video = videoRef.current;
     if (!video || !source || !shouldMountVideo) return;
     function onPlaying() {
-      setIsRevealed(true);
+      setRevealedSource(source);
     }
     const onVisibilityChange = () => {
       syncPlayback(video);
@@ -106,6 +113,8 @@ export function useHeroVideoPlayback({ media, motion }: {
       video.removeEventListener("playing", onPlaying);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       observer.disconnect();
+      // The route can be hidden by Activity while mounted, so playback must stop on cleanup.
+      video.pause();
     };
   }, [source, shouldMountVideo, syncPlayback]);
 

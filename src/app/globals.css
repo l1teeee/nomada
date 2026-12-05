@@ -38,3 +38,48 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  ::view-transition-group(.menu-enter),
+  ::view-transition-group(.menu-exit) {
+    z-index: 2;
+  }
+  ::view-transition-new(.menu-enter) {
+    animation: nomada-sheet-up 720ms var(--nomada-ease-out) both;
+  }
+  ::view-transition-old(.menu-exit) {
+    animation: nomada-sheet-up 560ms cubic-bezier(0.55, 0, 0.75, 0.2) reverse both;
+  }
+  ::view-transition-old(.hero-exit) {
+    animation: nomada-dim 720ms var(--nomada-ease-out) both;
+  }
+  ::view-transition-new(.hero-enter) {
+    animation: nomada-dim 560ms var(--nomada-ease-out) reverse both;
+  }
+}
+@keyframes nomada-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes nomada-dim {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
