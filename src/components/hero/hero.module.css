@@ -5,7 +5,6 @@
   width: 100%;
   height: 100vh;
   height: 100svh;
-  min-height: 420px;
   background: var(--nomada-black);
   color: var(--nomada-ivory);
   --hero-inset: clamp(20px, 3.333vw, 64px);
@@ -14,6 +13,13 @@
   --hero-inset-bottom: max(var(--hero-inset), env(safe-area-inset-bottom));
   --hero-inset-left: max(var(--hero-inset), env(safe-area-inset-left));
   --hero-logo-height: clamp(38px, calc(2.6vw + 6px), 56px);
+}
+
+/* No z-index so its children stack inside .hero together with the header. */
+.stage {
+  position: absolute;
+  inset: 0;
+  margin: 0;
 }
 
 .poster, .posterImage, .video {
@@ -51,7 +57,7 @@
   pointer-events: none;
   background:
     linear-gradient(to bottom, rgb(11 11 10 / var(--hero-overlay-top)) 0%, rgb(11 11 10 / 0) 32%),
-    linear-gradient(to top, rgb(11 11 10 / var(--hero-overlay-bottom)) 0%, rgb(11 11 10 / 0) 26%);
+    linear-gradient(to top, rgb(11 11 10 / var(--hero-overlay-bottom)) 0%, rgb(11 11 10 / 0) 32%);
 }
 .grain {
   position: absolute;
@@ -162,7 +168,8 @@
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0.01em;
-  color: rgb(242 238 228 / 0.72);
+  color: rgb(242 238 228 / 0.9);
+  text-shadow: 0 0 16px rgb(11 11 10 / 0.6);
   animation: heroFade 800ms var(--nomada-ease-out) 560ms both;
 }
 .toggle {
@@ -178,9 +185,10 @@
   padding: 0 0 0 12px;
   border: 0;
   background: transparent;
-  color: rgb(242 238 228 / 0.72);
+  color: rgb(242 238 228 / 0.9);
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
+  text-shadow: 0 0 16px rgb(11 11 10 / 0.6);
   font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;

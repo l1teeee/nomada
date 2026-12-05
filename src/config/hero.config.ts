@@ -37,7 +37,7 @@ export const heroConfig: HeroConfig = {
     // Temporary licensed stock footage until original Nomada media is supplied.
     isPlaceholder: true,
   },
-  overlay: { topOpacity: 0.55, bottomOpacity: 0.45, grainOpacity: 0.06 },
+  overlay: { topOpacity: 0.55, bottomOpacity: 0.6, grainOpacity: 0.06 },
   branding: { symbol: { src: "/assets/brand/nomada-symbol-white.png", width: 393, height: 324 }, alt: "Nómada" },
   navigation: {
     ariaLabel: "Principal",

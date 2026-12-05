@@ -15,16 +15,18 @@ export function NomadaHero({ config }: { config: HeroConfig }) {
     "--hero-grain-opacity": String(config.overlay.grainOpacity),
   };
   return (
-    <section className={styles.hero} style={heroVariables as CSSProperties}>
-      <HeroPoster media={config.media} />
-      <HeroBackground media={config.media} motion={config.motion} />
-      <div className={styles.overlay} aria-hidden="true" />
-      <div className={styles.grain} aria-hidden="true" />
+    <div className={styles.hero} style={heroVariables as CSSProperties}>
       <header className={styles.topBar}>
         <HeroBrandSymbol branding={config.branding} />
         <HeroNavigation navigation={config.navigation} />
       </header>
-      {config.editorialCaption.enabled && <p className={styles.caption}>{config.editorialCaption.text}</p>}
-    </section>
+      <main className={styles.stage}>
+        <HeroPoster media={config.media} />
+        <HeroBackground media={config.media} motion={config.motion} />
+        <div className={styles.overlay} aria-hidden="true" />
+        <div className={styles.grain} aria-hidden="true" />
+        {config.editorialCaption.enabled && <p className={styles.caption}>{config.editorialCaption.text}</p>}
+      </main>
+    </div>
   );
 }

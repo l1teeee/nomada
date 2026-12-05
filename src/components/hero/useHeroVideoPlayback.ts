@@ -16,99 +16,112 @@ export function useHeroVideoPlayback({ media, motion }: {
   source: HeroVideoSource | null;
   shouldMountVideo: boolean;
   isRevealed: boolean;
-  isPlaying: boolean;
+  isPlayRequested: boolean;
   canControl: boolean;
   toggle: () => void;
 } {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const intent = useRef<"play" | "paused">("paused");
+  const playRequestedRef = useRef(false);
+  const inViewRef = useRef(true);
   const [source, setSource] = useState<HeroVideoSource | null>(null);
   const [shouldMountVideo, setShouldMountVideo] = useState(false);
   const [isRevealed, setIsRevealed] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlayRequested, setIsPlayRequested] = useState(false);
   const [canControl, setCanControl] = useState(true);
 
-  const onRejected = useCallback((error: unknown) => {
-    setIsPlaying(false);
-    if (error instanceof DOMException && error.name === "NotSupportedError") setCanControl(false);
+  const setPlayRequested = useCallback((next: boolean) => {
+    playRequestedRef.current = next;
+    setIsPlayRequested(next);
   }, []);
+
+  const handleRejected = useCallback((error: unknown) => {
+    // play() was interrupted by our own pause or a source swap, intent is unchanged.
+    if (error instanceof DOMException && error.name === "AbortError") return;
+    setPlayRequested(false);
+    if (error instanceof DOMException && error.name === "NotSupportedError") setCanControl(false);
+  }, [setPlayRequested]);
+
+  const syncPlayback = useCallback((video: HTMLVideoElement) => {
+    if (playRequestedRef.current && !document.hidden && inViewRef.current) {
+      playVideo(video, handleRejected);
+    } else {
+      video.pause();
+    }
+  }, [handleRejected]);
 
   useEffect(() => {
     const orientation = window.matchMedia(media.portraitQuery);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     function updateSource() {
       setSource(orientation.matches ? media.mobileVideo ?? media.desktopVideo : media.desktopVideo);
       setIsRevealed(false);
-      setIsPlaying(false);
       setCanControl(true);
     }
     updateSource();
     function initializePlayback() {
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const connectionNavigator: NavigatorWithConnection = navigator;
       const saveData = connectionNavigator.connection?.saveData;
-      if (motion.autoplay && !reducedMotion && !(motion.respectSaveData && saveData)) {
-        intent.current = "play";
+      if (motion.autoplay && !reducedMotion.matches && !(motion.respectSaveData && saveData)) {
+        setPlayRequested(true);
         setShouldMountVideo(true);
       }
     }
     initializePlayback();
+    function onReducedMotionChange(event: MediaQueryListEvent) {
+      if (event.matches) {
+        setPlayRequested(false);
+        videoRef.current?.pause();
+      }
+    }
     orientation.addEventListener("change", updateSource);
-    return () => orientation.removeEventListener("change", updateSource);
-  }, [media, motion]);
+    reducedMotion.addEventListener("change", onReducedMotionChange);
+    return () => {
+      orientation.removeEventListener("change", updateSource);
+      reducedMotion.removeEventListener("change", onReducedMotionChange);
+    };
+  }, [media, motion, setPlayRequested]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !source || !shouldMountVideo) return;
     function onPlaying() {
-      setIsPlaying(true);
       setIsRevealed(true);
     }
-    function onPause() {
-      setIsPlaying(false);
-    }
-    function onError() {
-      setCanControl(false);
-    }
     const onVisibilityChange = () => {
-      if (document.hidden) video.pause();
-      else if (intent.current === "play") playVideo(video, onRejected);
+      syncPlayback(video);
     };
     const observer = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) video.pause();
-      else if (intent.current === "play") playVideo(video, onRejected);
+      inViewRef.current = entries[0].isIntersecting;
+      syncPlayback(video);
     }, { threshold: 0 });
 
     video.muted = true;
     video.defaultMuted = true;
     video.addEventListener("playing", onPlaying);
-    video.addEventListener("pause", onPause);
-    video.addEventListener("error", onError);
     document.addEventListener("visibilitychange", onVisibilityChange);
     observer.observe(video);
-    if (intent.current === "play") playVideo(video, onRejected);
+    syncPlayback(video);
 
     return () => {
       video.removeEventListener("playing", onPlaying);
-      video.removeEventListener("pause", onPause);
-      video.removeEventListener("error", onError);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       observer.disconnect();
     };
-  }, [source, shouldMountVideo, onRejected]);
+  }, [source, shouldMountVideo, syncPlayback]);
 
   function toggle() {
     const video = videoRef.current;
-    if (isPlaying) {
-      intent.current = "paused";
+    if (playRequestedRef.current) {
+      setPlayRequested(false);
       video?.pause();
     } else {
-      intent.current = "play";
+      setPlayRequested(true);
       setShouldMountVideo(true);
       if (video) {
-        playVideo(video, onRejected);
+        syncPlayback(video);
       }
     }
   }
 
-  return { videoRef, source, shouldMountVideo, isRevealed, isPlaying, canControl, toggle };
+  return { videoRef, source, shouldMountVideo, isRevealed, isPlayRequested, canControl, toggle };
 }

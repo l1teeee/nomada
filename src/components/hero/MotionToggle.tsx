@@ -1,15 +1,15 @@
 "use client";
 
-export function MotionToggle({ isPlaying, onToggle, className }: { isPlaying: boolean; onToggle: () => void; className: string }) {
+export function MotionToggle({ isPlayRequested, onToggle, className }: { isPlayRequested: boolean; onToggle: () => void; className: string }) {
   return (
     <button
       type="button"
       className={className}
       onClick={onToggle}
-      aria-label={isPlaying ? "Pausar video de fondo" : "Reproducir video de fondo"}
+      aria-label={isPlayRequested ? "Pausar video de fondo" : "Reproducir video de fondo"}
     >
       <svg aria-hidden="true" viewBox="0 0 10 10" fill="currentColor">
-        {isPlaying ? (
+        {isPlayRequested ? (
           <>
             <rect
               x="1.5"
@@ -26,7 +26,7 @@ export function MotionToggle({ isPlaying, onToggle, className }: { isPlaying: bo
           </>
         ) : <path d="M2 0 L10 5 L2 10 Z" />}
       </svg>
-      <span aria-hidden="true">{isPlaying ? "Pausar" : "Reproducir"}</span>
+      <span aria-hidden="true">{isPlayRequested ? "Pausar" : "Reproducir"}</span>
     </button>
   );
 }

@@ -6,7 +6,7 @@ import { MotionToggle } from "./MotionToggle";
 import styles from "./hero.module.css";
 
 export function HeroBackground({ media, motion }: { media: HeroConfig["media"]; motion: HeroConfig["motion"] }) {
-  const { videoRef, source, shouldMountVideo, isRevealed, isPlaying, canControl, toggle } = useHeroVideoPlayback({ media, motion });
+  const { videoRef, source, shouldMountVideo, isRevealed, isPlayRequested, canControl, toggle } = useHeroVideoPlayback({ media, motion });
   return (
     <>
       {source && shouldMountVideo && (
@@ -27,7 +27,7 @@ export function HeroBackground({ media, motion }: { media: HeroConfig["media"]; 
           <source src={source.mp4} type="video/mp4" />
         </video>
       )}
-      {source && canControl && <MotionToggle isPlaying={isPlaying} onToggle={toggle} className={styles.toggle} />}
+      {source && canControl && <MotionToggle isPlayRequested={isPlayRequested} onToggle={toggle} className={styles.toggle} />}
     </>
   );
 }
